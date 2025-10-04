@@ -71,7 +71,8 @@ const Form = ({selectedItem, setSelectedItem, aiRes, setAiRes,showBtn, setShowBt
 
         {/* Dropdown */}
         <select 
-          value={selectedItem} onChange={(e) => {
+          value={""} 
+          onChange={(e) => {
          // console.log(e.target.value)
         // setSelectedItem(e.target.value)
         setTemp(e.target.value)
@@ -83,11 +84,10 @@ const Form = ({selectedItem, setSelectedItem, aiRes, setAiRes,showBtn, setShowBt
           {
             data.map((item) => {
               return (
-                <option value={item.id}>{item.name}</option>  
+                <option value={item.id} key={item.id}>{item.name}</option>  
               )
             })
           }
-
         </select>
 
         {/* Button */}

@@ -14,13 +14,11 @@ const Output = ({ selectedItem, aiRes, showBtn, setShowBtn }) => {
       </h2>
 
       {myRecipe && (
-        <>
-          {/* Recipe Name */}
           <div className="space-y-6">
-            <h1 className="text-3xl font-semibold text-red-600 text-center">
+            <h1 className="text-3xl font-semibold text-red-600 text-center uppercase">
               {myRecipe?.name}
             </h1>
-          </div>
+          
 
           {/* Ingredients */}
           <div className="mt-6 shadow-xl p-6 border border-gray-200 rounded-2xl">
@@ -28,8 +26,10 @@ const Output = ({ selectedItem, aiRes, showBtn, setShowBtn }) => {
               🛒 Ingredients
             </h3>
             <ul className="list-disc list-inside space-y-2 text-gray-700">
-              {myRecipe?.ingredients?.map((item, index) => (
-                <li key={index}>{item}</li>
+              {myRecipe?.ingredients.map((item, index) => (
+                <li key={index}>
+                  {item}
+                </li>
               ))}
             </ul>
           </div>
@@ -40,22 +40,23 @@ const Output = ({ selectedItem, aiRes, showBtn, setShowBtn }) => {
               👩‍🍳 Steps
             </h3>
             <ol className="space-y-3 text-gray-700 leading-relaxed">
-              {myRecipe?.process?.map((item, index) => (
-                <li key={index}>{item}</li>
+              {myRecipe?.process.map((item, index) => (
+                <li key={index}>
+                  {item}
+                </li>
               ))}
             </ol>
           </div>
-        </>
+          </div>
       )}
 
-      {aiRes && (
-        <>
-          {/* Recipe Name */}
+      {aiRes.id && (
           <div className="space-y-6">
-            <h1 className="text-3xl font-semibold text-red-600 text-center">
+            {/* Recipe Name */}
+            <h1 className="text-3xl font-semibold text-red-600 text-center uppercase">
               {aiRes?.name}
             </h1>
-          </div>
+          
 
           {/* Ingredients */}
           <div className="mt-6 shadow-xl p-6 border border-gray-200 rounded-2xl">
@@ -63,7 +64,7 @@ const Output = ({ selectedItem, aiRes, showBtn, setShowBtn }) => {
               🛒 Ingredients
             </h3>
             <ul className="list-disc list-inside space-y-2 text-gray-700">
-              {aiRes?.ingredients?.map((item, index) => (
+              {aiRes?.ingredients.map((item, index) => (
                 <li key={index}>{item}</li>
               ))}
             </ul>
@@ -75,12 +76,12 @@ const Output = ({ selectedItem, aiRes, showBtn, setShowBtn }) => {
               👩‍🍳 Steps
             </h3>
             <ol className="space-y-3 text-gray-700 leading-relaxed">
-              {aiRes?.process?.map((item, index) => (
+              {aiRes?.process.map((item, index) => (
                 <li key={index}>{item}</li>
               ))}
             </ol>
           </div>
-        </>
+          </div>
       )}
 
       {/* 🔄 Loader Overlay */}
