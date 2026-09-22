@@ -1,17 +1,26 @@
-import {createSlice} from "@reduxjs/toolkit"
+import { createSlice } from "@reduxjs/toolkit"
 
 const recipes = [
   {
     id: 1,
     name: "Chole Bhature",
+    category: "Street Food",
+    cuisine: "North Indian",
+    prepTime: "20 mins",
+    cookTime: "35 mins",
+    servings: 4,
+    difficulty: "Medium",
+    dietary: "Vegetarian",
+    calories: "580 kcal",
+    tags: ["Iconic", "Weekend Special", "Comfort Food"],
     ingredients: [
       "2 cups chickpeas (soaked overnight)",
       "2 onions (chopped)",
       "2 tomatoes (pureed)",
       "1 tbsp ginger-garlic paste",
       "Spices: cumin, turmeric, coriander powder, garam masala",
-      "Oil",
-      "For Bhature: flour, yogurt, salt, baking soda, oil"
+      "Oil for frying",
+      "For Bhature: 2 cups all-purpose flour, 1/2 cup yogurt, 1/2 tsp salt, 1/2 tsp baking soda, 2 tbsp oil"
     ],
     process: [
       "1. Soak chickpeas overnight and pressure cook with salt until soft.",
@@ -28,6 +37,15 @@ const recipes = [
   {
     id: 2,
     name: "Paneer Butter Masala",
+    category: "Curry",
+    cuisine: "North Indian",
+    prepTime: "15 mins",
+    cookTime: "25 mins",
+    servings: 4,
+    difficulty: "Easy",
+    dietary: "Vegetarian",
+    calories: "450 kcal",
+    tags: ["Creamy", "Restaurant Style", "Crowd Pleaser"],
     ingredients: [
       "250g paneer (cubed)",
       "2 onions (chopped)",
@@ -50,14 +68,23 @@ const recipes = [
   {
     id: 3,
     name: "Dal Tadka",
+    category: "Curry",
+    cuisine: "North Indian",
+    prepTime: "10 mins",
+    cookTime: "25 mins",
+    servings: 4,
+    difficulty: "Easy",
+    dietary: "Vegetarian",
+    calories: "280 kcal",
+    tags: ["Healthy", "High Protein", "Everyday Classic"],
     ingredients: [
-      "1 cup toor dal",
+      "1 cup toor dal (pigeon peas)",
       "2 onions (sliced)",
       "2 tomatoes (chopped)",
       "1 tbsp ginger-garlic paste",
       "Spices: turmeric, cumin seeds, chili powder",
       "2 tbsp ghee",
-      "Curry leaves, green chilies"
+      "Curry leaves, green chilies, fresh coriander"
     ],
     process: [
       "1. Wash dal and pressure cook with turmeric and salt until soft.",
@@ -73,13 +100,22 @@ const recipes = [
   {
     id: 4,
     name: "Masala Dosa",
+    category: "South Indian",
+    cuisine: "South Indian",
+    prepTime: "25 mins",
+    cookTime: "20 mins",
+    servings: 4,
+    difficulty: "Medium",
+    dietary: "Vegetarian",
+    calories: "320 kcal",
+    tags: ["Crispy", "Breakfast", "Fermented"],
     ingredients: [
-      "Dosa batter",
+      "3 cups fermented dosa batter",
       "3 potatoes (boiled & mashed)",
       "1 onion (sliced)",
       "2 green chilies (chopped)",
       "Spices: turmeric, mustard seeds, curry leaves",
-      "Oil"
+      "Oil or ghee for cooking"
     ],
     process: [
       "1. Heat oil in a pan, add mustard seeds and curry leaves.",
@@ -88,19 +124,29 @@ const recipes = [
       "4. Heat a tawa, spread dosa batter thinly into a circle.",
       "5. Drizzle oil on edges and cook until crispy.",
       "6. Place potato masala in the center, fold dosa, and remove.",
-      "7. Serve hot with chutney and sambar."
+      "7. Serve hot with coconut chutney and sambar."
     ]
   },
   {
     id: 5,
     name: "Palak Paneer",
+    category: "Curry",
+    cuisine: "North Indian",
+    prepTime: "15 mins",
+    cookTime: "20 mins",
+    servings: 4,
+    difficulty: "Easy",
+    dietary: "Vegetarian",
+    calories: "380 kcal",
+    tags: ["Iron Rich", "Greens", "Nutritious"],
     ingredients: [
       "250g paneer (cubed)",
-      "2 cups spinach leaves",
+      "2 bunches spinach leaves (blanched & pureed)",
       "1 onion (chopped)",
       "1 tomato (chopped)",
       "1 tbsp ginger-garlic paste",
-      "Spices: cumin, chili powder, garam masala"
+      "Spices: cumin, chili powder, garam masala",
+      "2 tbsp fresh cream"
     ],
     process: [
       "1. Wash spinach thoroughly and blanch in boiling water for 2 minutes.",
@@ -116,13 +162,22 @@ const recipes = [
   {
     id: 6,
     name: "Aloo Paratha",
+    category: "Bread",
+    cuisine: "North Indian",
+    prepTime: "20 mins",
+    cookTime: "20 mins",
+    servings: 4,
+    difficulty: "Medium",
+    dietary: "Vegetarian",
+    calories: "340 kcal",
+    tags: ["Hearty", "Breakfast Favorite", "Stuffed Bread"],
     ingredients: [
-      "2 cups wheat flour",
-      "4 potatoes (boiled)",
+      "2 cups whole wheat flour",
+      "4 potatoes (boiled & mashed)",
       "2 green chilies (chopped)",
-      "Coriander leaves",
-      "Spices: ajwain, chili powder, garam masala",
-      "Ghee or oil"
+      "Fresh coriander leaves",
+      "Spices: ajwain, chili powder, garam masala, amchur",
+      "Ghee or butter for roasting"
     ],
     process: [
       "1. Knead wheat flour with water to make a soft dough. Rest for 20 minutes.",
@@ -131,311 +186,462 @@ const recipes = [
       "4. Divide dough into balls, stuff with potato mixture, and seal properly.",
       "5. Roll gently into flat parathas.",
       "6. Cook on hot tawa with ghee until golden brown on both sides.",
-      "7. Serve with curd and pickle."
+      "7. Serve with curd and mango pickle."
     ]
   },
   {
     id: 7,
     name: "Rajma Chawal",
+    category: "Curry",
+    cuisine: "North Indian",
+    prepTime: "15 mins",
+    cookTime: "40 mins",
+    servings: 4,
+    difficulty: "Easy",
+    dietary: "Vegetarian",
+    calories: "460 kcal",
+    tags: ["Comfort Food", "Protein Packed", "Punjabi Classic"],
     ingredients: [
-      "1 cup rajma (soaked overnight)",
+      "1 cup red kidney beans (rajma, soaked overnight)",
       "2 onions (chopped)",
       "2 tomatoes (pureed)",
       "1 tbsp ginger-garlic paste",
       "Spices: cumin, turmeric, chili powder, garam masala",
-      "Cooked rice"
+      "Cooked basmati rice"
     ],
     process: [
       "1. Pressure cook soaked rajma with salt until soft.",
       "2. Heat oil, add cumin seeds and onions, sauté until golden.",
       "3. Add ginger-garlic paste and cook for 1 minute.",
       "4. Stir in tomato puree, turmeric, chili powder, garam masala, and cook until oil separates.",
-      "5. Add rajma with stock, simmer for 20 minutes until thick.",
-      "6. Serve hot with steamed rice."
+      "5. Add rajma with stock, simmer for 20 minutes until thick and aromatic.",
+      "6. Serve hot with steamed basmati rice."
     ]
   },
   {
     id: 8,
     name: "Samosa",
+    category: "Snack",
+    cuisine: "North Indian",
+    prepTime: "30 mins",
+    cookTime: "25 mins",
+    servings: 4,
+    difficulty: "Medium",
+    dietary: "Vegetarian",
+    calories: "290 kcal",
+    tags: ["Crispy", "Tea-Time Snack", "Party Food"],
     ingredients: [
-      "2 cups flour",
+      "2 cups all-purpose flour",
       "3 boiled potatoes",
       "1/2 cup green peas",
       "2 green chilies",
-      "Spices: cumin, coriander powder, garam masala",
-      "Oil"
+      "Spices: cumin, coriander powder, garam masala, ajwain",
+      "Oil for deep frying"
     ],
     process: [
-      "1. Make dough with flour, water, salt, and oil. Rest for 30 minutes.",
+      "1. Make dough with flour, water, salt, ajwain, and oil. Rest for 30 minutes.",
       "2. Heat oil, add cumin, chilies, and green peas. Cook for 2 minutes.",
       "3. Add mashed potatoes, coriander powder, garam masala, and mix well.",
       "4. Roll dough into circles, cut in halves, and form cones.",
-      "5. Stuff with filling and seal edges.",
-      "6. Deep fry until golden brown and crispy.",
-      "7. Serve with chutney."
+      "5. Stuff with spiced potato filling and seal edges with a drop of water.",
+      "6. Deep fry on medium flame until golden brown and crispy.",
+      "7. Serve with sweet tamarind and spicy mint chutney."
     ]
   },
   {
     id: 9,
     name: "Biryani",
+    category: "Rice & Biryani",
+    cuisine: "Mughlai",
+    prepTime: "30 mins",
+    cookTime: "45 mins",
+    servings: 4,
+    difficulty: "Hard",
+    dietary: "Non-Vegetarian",
+    calories: "620 kcal",
+    tags: ["Royal", "Aromatic", "Festive Favorite"],
     ingredients: [
-      "2 cups basmati rice",
+      "2 cups aged basmati rice",
       "500g chicken or mixed vegetables",
-      "2 onions (sliced)",
+      "2 onions (sliced & fried golden)",
       "2 tomatoes (chopped)",
       "Spices: biryani masala, saffron, bay leaf, cardamom, cloves",
-      "1/2 cup yogurt"
+      "1/2 cup fresh yogurt",
+      "Fresh mint & coriander leaves"
     ],
     process: [
-      "1. Wash and soak rice for 30 minutes, cook till 70% done.",
+      "1. Wash and soak rice for 30 minutes, cook till 70% done with whole spices.",
       "2. Heat oil, fry onions until golden brown, remove half for garnishing.",
-      "3. Add tomatoes, yogurt, and spices. Cook until masala thickens.",
+      "3. Add tomatoes, yogurt, and biryani spices. Cook until masala thickens.",
       "4. Add chicken/vegetables and cook until tender.",
       "5. In a heavy pot, layer rice and masala alternately.",
-      "6. Sprinkle saffron milk and fried onions on top.",
+      "6. Sprinkle saffron milk, mint, and fried onions on top.",
       "7. Cover tightly and cook on low flame (dum) for 20 minutes.",
-      "8. Serve hot with raita."
+      "8. Serve hot with cucumber raita and salan."
     ]
   },
   {
     id: 10,
     name: "Butter Naan",
+    category: "Bread",
+    cuisine: "North Indian",
+    prepTime: "25 mins",
+    cookTime: "15 mins",
+    servings: 4,
+    difficulty: "Easy",
+    dietary: "Vegetarian",
+    calories: "260 kcal",
+    tags: ["Soft & Fluffy", "Tandoori Style", "Essential Side"],
     ingredients: [
-      "2 cups flour",
+      "2 cups all-purpose flour",
       "1/2 cup yogurt",
       "1/2 tsp baking powder",
-      "Salt",
-      "Butter"
+      "1/4 tsp baking soda",
+      "Salt & sugar",
+      "Butter for brushing",
+      "Nigella seeds or coriander (optional)"
     ],
     process: [
-      "1. Mix flour, yogurt, baking powder, and salt to form dough.",
-      "2. Knead well and rest for 2 hours.",
-      "3. Divide dough into balls and roll into oval shapes.",
+      "1. Mix flour, yogurt, baking powder, soda, and salt to form soft dough.",
+      "2. Knead well and rest covered for 2 hours.",
+      "3. Divide dough into balls and roll into teardrop/oval shapes.",
       "4. Cook on hot tawa until bubbles appear.",
-      "5. Flip and cook until golden brown spots appear.",
-      "6. Brush with butter and serve hot."
+      "5. Flip and cook on open flame until charred golden spots appear.",
+      "6. Brush generously with melted butter and serve hot."
     ]
   },
   {
     id: 11,
     name: "Pav Bhaji",
+    category: "Street Food",
+    cuisine: "North Indian",
+    prepTime: "20 mins",
+    cookTime: "30 mins",
+    servings: 4,
+    difficulty: "Easy",
+    dietary: "Vegetarian",
+    calories: "480 kcal",
+    tags: ["Mumbai Street Food", "Buttery", "Spicy Delight"],
     ingredients: [
-      "4 pav buns",
-      "3 potatoes (boiled)",
-      "1 cup mixed vegetables (carrot, peas, beans)",
-      "2 onions (chopped)",
-      "2 tomatoes (chopped)",
-      "Spices: pav bhaji masala",
-      "Butter"
+      "8 pav buns",
+      "3 potatoes (boiled & mashed)",
+      "1 cup mixed vegetables (cauliflower, peas, capsicum)",
+      "2 onions (finely chopped)",
+      "3 tomatoes (finely chopped)",
+      "2 tbsp pav bhaji masala",
+      "Lots of butter",
+      "Lemon wedges and coriander"
     ],
     process: [
-      "1. Boil and mash potatoes with other vegetables.",
-      "2. Heat butter in a pan, sauté onions until soft.",
-      "3. Add tomatoes, pav bhaji masala, and cook until pulpy.",
-      "4. Mix in mashed vegetables and simmer with water to desired consistency.",
-      "5. Toast pav buns with butter on a tawa.",
-      "6. Serve bhaji with buttered pav, onions, and lemon wedges."
+      "1. Boil and mash potatoes with vegetables.",
+      "2. Heat butter in a wide pan, sauté onions until soft.",
+      "3. Add tomatoes, pav bhaji masala, and chili powder; cook until pulpy.",
+      "4. Mix in mashed vegetables and simmer with butter and water to desired consistency.",
+      "5. Toast pav buns generously with butter and pav bhaji masala on a tawa.",
+      "6. Serve bhaji with buttered pav, chopped onions, and lemon wedges."
     ]
   },
   {
     id: 12,
     name: "Idli",
+    category: "South Indian",
+    cuisine: "South Indian",
+    prepTime: "15 mins",
+    cookTime: "15 mins",
+    servings: 4,
+    difficulty: "Easy",
+    dietary: "Vegan",
+    calories: "160 kcal",
+    tags: ["Steamed", "Healthy", "Zero Oil"],
     ingredients: [
-      "Idli batter",
-      "Oil (for greasing)"
+      "3 cups fermented idli batter (rice and urad dal)",
+      "Oil (for greasing molds)",
+      "Water for steamer"
     ],
     process: [
-      "1. Grease idli molds with oil.",
-      "2. Pour idli batter into molds.",
-      "3. Steam in an idli steamer for 10–12 minutes.",
-      "4. Remove and let cool slightly.",
-      "5. Serve hot with coconut chutney and sambar."
+      "1. Grease idli molds lightly with oil.",
+      "2. Pour fermented idli batter into molds.",
+      "3. Steam in an idli steamer or cooker for 10–12 minutes.",
+      "4. Remove and let cool slightly before unmolding.",
+      "5. Serve warm with fresh coconut chutney and piping hot sambar."
     ]
   },
   {
     id: 13,
     name: "Dhokla",
+    category: "Snack",
+    cuisine: "Gujarati",
+    prepTime: "15 mins",
+    cookTime: "20 mins",
+    servings: 4,
+    difficulty: "Easy",
+    dietary: "Vegan",
+    calories: "190 kcal",
+    tags: ["Spongy", "Steamed", "Sweet & Tangy"],
     ingredients: [
-      "1 cup gram flour",
+      "1 cup gram flour (besan)",
       "1 tbsp lemon juice",
       "1 tsp eno fruit salt",
-      "Spices: mustard seeds, curry leaves, green chilies",
+      "1/2 tsp turmeric powder",
+      "Tempering: mustard seeds, curry leaves, green chilies, sesame seeds",
+      "1 tbsp sugar & water mixture",
       "Oil"
     ],
     process: [
-      "1. Mix gram flour with water, salt, and lemon juice to make a smooth batter.",
-      "2. Add eno fruit salt and mix gently.",
+      "1. Mix gram flour with water, salt, turmeric, and lemon juice to make a smooth batter.",
+      "2. Add eno fruit salt and mix gently in one direction.",
       "3. Pour batter into a greased steaming tray.",
-      "4. Steam for 15 minutes until spongy.",
-      "5. Heat oil, add mustard seeds, curry leaves, and green chilies.",
-      "6. Pour tempering over dhokla and cut into pieces.",
-      "7. Serve with green chutney."
+      "4. Steam for 15 minutes until spongy and a toothpick comes out clean.",
+      "5. Heat oil, temper mustard seeds, curry leaves, sesame, and green chilies.",
+      "6. Pour sweet sugar-water and tempering over dhokla.",
+      "7. Cut into squares and serve with green coriander chutney."
     ]
   },
   {
     id: 14,
     name: "Malai Kofta",
+    category: "Curry",
+    cuisine: "North Indian",
+    prepTime: "30 mins",
+    cookTime: "30 mins",
+    servings: 4,
+    difficulty: "Medium",
+    dietary: "Vegetarian",
+    calories: "520 kcal",
+    tags: ["Rich & Velvety", "Special Occasion", "Melt-In-Mouth"],
     ingredients: [
-      "Paneer & potatoes (for kofta)",
-      "Onions",
-      "Tomatoes",
-      "Cashews",
-      "Cream",
-      "Spices: garam masala, turmeric, chili powder"
+      "200g paneer & 2 boiled potatoes (for kofta)",
+      "2 onions (chopped)",
+      "3 tomatoes (chopped)",
+      "15 cashews (soaked)",
+      "1/4 cup heavy cream",
+      "Spices: garam masala, turmeric, chili powder, cardamom",
+      "Oil for frying koftas"
     ],
     process: [
-      "1. Mash paneer and potatoes together, season, and shape into balls.",
+      "1. Mash paneer and potatoes together with cornstarch, season, and shape into round balls.",
       "2. Deep fry until golden brown and keep aside.",
       "3. Heat oil, sauté onions until golden.",
-      "4. Add tomatoes, cashews, and cook until soft. Blend into paste.",
-      "5. Cook paste with spices and cream until thick.",
-      "6. Add fried koftas just before serving.",
-      "7. Garnish with cream and coriander."
+      "4. Add tomatoes, soaked cashews, and cook until soft. Blend into a velvet-smooth paste.",
+      "5. Cook paste with spices and cream until rich and bubbling.",
+      "6. Place warm koftas on serving plate and ladle gravy over them just before serving.",
+      "7. Garnish with fresh cream and chopped coriander."
     ]
   },
   {
     id: 15,
     name: "Kadhi Pakora",
+    category: "Curry",
+    cuisine: "North Indian",
+    prepTime: "15 mins",
+    cookTime: "35 mins",
+    servings: 4,
+    difficulty: "Medium",
+    dietary: "Vegetarian",
+    calories: "340 kcal",
+    tags: ["Tangy", "Comfort Food", "Traditional"],
     ingredients: [
-      "2 cups yogurt",
-      "1/2 cup gram flour",
-      "Onions",
-      "Spices: turmeric, chili powder, cumin, curry leaves",
-      "For pakora: gram flour, onions, chili, salt"
+      "2 cups sour yogurt (whisked)",
+      "1/2 cup gram flour (besan)",
+      "Onions & spices for pakora",
+      "Tempering: fenugreek seeds, cumin, dried red chilies, hing, curry leaves",
+      "Spices: turmeric, chili powder, salt"
     ],
     process: [
-      "1. Mix yogurt, gram flour, turmeric, salt, and water to make kadhi base.",
-      "2. Heat oil, sauté cumin, curry leaves, and chili powder.",
-      "3. Add yogurt mixture and cook on low flame for 30 minutes.",
-      "4. Make pakora batter with gram flour and onions.",
-      "5. Deep fry pakoras until golden brown.",
-      "6. Add pakoras into kadhi and simmer for 5 minutes.",
-      "7. Serve with steamed rice."
+      "1. Whisk yogurt, gram flour, turmeric, salt, and water to make smooth kadhi base.",
+      "2. Bring to boil and simmer on low flame for 30 minutes, stirring occasionally.",
+      "3. Make thick pakora batter with gram flour, onions, green chili, and salt.",
+      "4. Deep fry pakoras until golden brown and crispy.",
+      "5. Drop crisp pakoras into simmering kadhi and cook for 5 minutes.",
+      "6. Prepare ghee tadka with cumin, hing, red chilies, and curry leaves; pour over kadhi.",
+      "7. Serve hot with steamed basmati rice."
     ]
   },
   {
     id: 16,
     name: "Bhindi Masala",
+    category: "Curry",
+    cuisine: "North Indian",
+    prepTime: "15 mins",
+    cookTime: "20 mins",
+    servings: 4,
+    difficulty: "Easy",
+    dietary: "Vegan",
+    calories: "220 kcal",
+    tags: ["Dry Curry", "Quick & Simple", "Fiber Rich"],
     ingredients: [
-      "250g bhindi (okra)",
-      "1 onion (sliced)",
+      "300g bhindi (okra, washed, thoroughly dried, cut into pieces)",
+      "1 large onion (sliced)",
       "1 tomato (chopped)",
-      "Spices: turmeric, coriander powder, chili powder"
+      "Spices: cumin, turmeric, coriander powder, chili powder, amchur (dry mango powder)",
+      "2 tbsp mustard or sunflower oil"
     ],
     process: [
-      "1. Wash and dry bhindi completely. Cut into pieces.",
-      "2. Heat oil, sauté bhindi until sticky texture is gone.",
-      "3. Remove and keep aside.",
-      "4. In same pan, add onions, tomatoes, and spices.",
-      "5. Cook until masala thickens.",
-      "6. Add fried bhindi and cook for 5 more minutes.",
-      "7. Serve with chapati."
+      "1. Wash and pat dry bhindi completely. Cut into 1-inch rounds.",
+      "2. Heat oil, sauté bhindi on medium heat until non-sticky. Remove and set aside.",
+      "3. In the same pan, add cumin and sauté sliced onions until translucent.",
+      "4. Add tomatoes, turmeric, coriander powder, chili powder, and cook until mushy.",
+      "5. Add sautéed bhindi and amchur powder; stir well.",
+      "6. Cook uncovered on low heat for 6-8 minutes until tender and flavorful.",
+      "7. Serve hot with soft phulkas or parathas."
     ]
   },
   {
     id: 17,
     name: "Baingan Bharta",
+    category: "Curry",
+    cuisine: "North Indian",
+    prepTime: "15 mins",
+    cookTime: "25 mins",
+    servings: 4,
+    difficulty: "Easy",
+    dietary: "Vegan",
+    calories: "210 kcal",
+    tags: ["Smoky Flavor", "Roasted", "Dhabha Style"],
     ingredients: [
-      "2 large brinjals",
-      "1 onion (chopped)",
-      "2 tomatoes (chopped)",
-      "2 green chilies",
-      "Spices: chili powder, garam masala"
+      "2 large round eggplants (brinjals)",
+      "2 onions (finely chopped)",
+      "3 tomatoes (finely chopped)",
+      "4 garlic cloves & 2 green chilies",
+      "Spices: cumin, chili powder, coriander powder, garam masala",
+      "Mustard oil"
     ],
     process: [
-      "1. Roast brinjals on open flame until skin is charred.",
-      "2. Peel skin and mash pulp.",
-      "3. Heat oil, sauté onions, chilies until golden.",
-      "4. Add tomatoes, chili powder, and cook until soft.",
-      "5. Mix in mashed brinjal and cook for 10 minutes.",
-      "6. Add garam masala, stir, and serve with roti."
+      "1. Slit eggplants, insert garlic cloves, and roast directly over open flame until charred completely.",
+      "2. Let cool, peel off blackened skin, and mash the smoky pulp thoroughly.",
+      "3. Heat mustard oil, add cumin seeds, chopped onions, and chilies; sauté until golden.",
+      "4. Add tomatoes and dry spices; cook until oil releases.",
+      "5. Mix in roasted mashed eggplant and cook on medium flame for 10 minutes.",
+      "6. Stir in garam masala and chopped coriander leaves.",
+      "7. Serve warm with bajra roti or hot wheat rotis."
     ]
   },
   {
     id: 18,
     name: "Chicken Curry",
+    category: "Curry",
+    cuisine: "North Indian",
+    prepTime: "20 mins",
+    cookTime: "35 mins",
+    servings: 4,
+    difficulty: "Medium",
+    dietary: "Non-Vegetarian",
+    calories: "490 kcal",
+    tags: ["High Protein", "Spicy & Savory", "Homestyle"],
     ingredients: [
-      "500g chicken",
-      "2 onions",
-      "2 tomatoes",
-      "1/2 cup yogurt",
+      "500g chicken pieces (on the bone)",
+      "2 onions (sliced)",
+      "2 tomatoes (pureed)",
+      "1/2 cup whisked yogurt",
+      "1.5 tbsp ginger-garlic paste",
+      "Whole spices: bay leaf, cinnamon, cloves, cardamom",
       "Spices: turmeric, chili powder, garam masala, coriander powder"
     ],
     process: [
-      "1. Marinate chicken with yogurt, turmeric, and chili powder for 30 minutes.",
-      "2. Heat oil, sauté onions until golden.",
-      "3. Add tomatoes and cook until soft.",
-      "4. Stir in coriander powder and garam masala.",
-      "5. Add marinated chicken and mix well.",
-      "6. Cover and simmer until chicken is cooked through.",
-      "7. Garnish with coriander leaves and serve."
+      "1. Marinate chicken with yogurt, turmeric, chili powder, and salt for 30 minutes.",
+      "2. Heat oil in a heavy-bottomed pot, add whole spices and sliced onions; cook until golden brown.",
+      "3. Add ginger-garlic paste and sauté until fragrant.",
+      "4. Pour in tomato puree and spices; cook until oil separates on edges.",
+      "5. Add marinated chicken pieces and sear on high heat for 5 minutes.",
+      "6. Add 1 cup warm water, cover, and simmer for 20-25 minutes until chicken is tender.",
+      "7. Garnish with freshly chopped coriander leaves and serve with basmati rice."
     ]
   },
   {
     id: 19,
     name: "Fish Curry",
+    category: "Curry",
+    cuisine: "Coastal",
+    prepTime: "15 mins",
+    cookTime: "20 mins",
+    servings: 4,
+    difficulty: "Easy",
+    dietary: "Non-Vegetarian",
+    calories: "390 kcal",
+    tags: ["Coconut Milk", "Tangy & Spiced", "Coastal Delicacy"],
     ingredients: [
-      "500g fish pieces",
-      "1 onion (chopped)",
+      "500g firm fish fillets or steaks (kingfish or pomfret)",
+      "1 onion (finely chopped)",
       "2 tomatoes (chopped)",
-      "1 cup coconut milk",
-      "Spices: turmeric, chili powder, curry leaves"
+      "1 cup thick coconut milk",
+      "1 tbsp tamarind pulp",
+      "Spices: turmeric, Kashmiri chili powder, mustard seeds, curry leaves, fenugreek",
+      "Coconut oil"
     ],
     process: [
-      "1. Marinate fish with turmeric and chili powder, keep aside.",
-      "2. Heat oil, add curry leaves and onions, sauté until soft.",
-      "3. Add tomatoes and cook until mushy.",
-      "4. Stir in coconut milk and simmer.",
-      "5. Add fish pieces and cook gently for 10 minutes.",
-      "6. Serve hot with rice."
+      "1. Marinate fish pieces lightly with turmeric, chili powder, and salt.",
+      "2. Heat coconut oil in a pan, crackle mustard seeds, fenugreek, and fresh curry leaves.",
+      "3. Add chopped onions and sauté until translucent.",
+      "4. Add tomatoes, spices, and tamarind pulp; cook until softened.",
+      "5. Pour in coconut milk and bring to a gentle simmer on low heat.",
+      "6. Gently slide fish pieces into the gravy and cook for 8–10 minutes without stirring vigorously.",
+      "7. Let rest for 10 minutes before serving with hot steamed rice."
     ]
   },
   {
     id: 20,
     name: "Pani Puri",
+    category: "Street Food",
+    cuisine: "Street Food",
+    prepTime: "25 mins",
+    cookTime: "10 mins",
+    servings: 4,
+    difficulty: "Medium",
+    dietary: "Vegan",
+    calories: "220 kcal",
+    tags: ["Crunchy", "Explosive Flavor", "Street Food King"],
     ingredients: [
-      "Puris",
-      "Boiled potatoes",
-      "Boiled chickpeas",
-      "Tamarind chutney",
-      "Spiced mint water"
+      "30 crispy hollow puris",
+      "2 boiled potatoes (mashed)",
+      "1/2 cup boiled black chickpeas (kala chana)",
+      "Sweet tamarind-date chutney",
+      "Spiced mint-coriander water: fresh mint, coriander, green chilies, ginger, roasted cumin, black salt, pani puri masala, cold water, boondi"
     ],
     process: [
-      "1. Prepare potato and chickpea stuffing with salt and spices.",
-      "2. Make spiced mint water with mint, tamarind, chili, and spices.",
-      "3. Crack the top of each puri carefully.",
-      "4. Stuff with potato-chickpea filling.",
-      "5. Add tamarind chutney.",
-      "6. Dip into spiced mint water and serve immediately."
+      "1. Prepare stuffing by combining mashed potatoes, boiled chickpeas, black salt, and roasted cumin.",
+      "2. Blend mint, coriander, ginger, chilies with cold water; strain and mix in spices, lemon juice, and crispy boondi.",
+      "3. Chill the spicy mint water in the refrigerator.",
+      "4. Poke a hole in the center of each crispy puri with your thumb.",
+      "5. Spoon a small portion of potato-chickpea stuffing inside.",
+      "6. Add a dash of sweet tamarind chutney.",
+      "7. Dip puri deep into chilled spicy pani and pop the whole puri into your mouth immediately!"
     ]
   },
   {
     id: 21,
     name: "Gulab Jamun",
+    category: "Dessert",
+    cuisine: "North Indian",
+    prepTime: "20 mins",
+    cookTime: "25 mins",
+    servings: 4,
+    difficulty: "Medium",
+    dietary: "Vegetarian",
+    calories: "380 kcal",
+    tags: ["Sweet", "Syrupy", "Festival Classic"],
     ingredients: [
-      "1 cup khoya",
-      "2 tbsp maida",
-      "Sugar",
-      "Cardamom",
-      "Oil (for frying)"
+      "1 cup mawa / khoya (grated)",
+      "3 tbsp all-purpose flour (maida)",
+      "1/4 tsp cardamom powder",
+      "Ghee or oil for slow deep frying",
+      "For sugar syrup: 1.5 cups sugar, 1.5 cups water, rose water, saffron strands, crushed cardamom"
     ],
     process: [
-      "1. Mix khoya and maida to form a soft dough.",
-      "2. Shape into small smooth balls.",
-      "3. Heat oil on low flame and deep fry until golden brown.",
-      "4. Make sugar syrup with sugar, water, and cardamom.",
-      "5. Soak fried balls in warm syrup for at least 2 hours.",
-      "6. Serve warm or chilled."
+      "1. Knead grated mawa and maida into a smooth, crack-free soft dough.",
+      "2. Shape into small bite-sized smooth balls without any surface cracks.",
+      "3. Prepare sugar syrup by boiling sugar and water with cardamom, rose water, and saffron for 5 minutes until sticky.",
+      "4. Heat ghee/oil on low flame; gently fry jamuns slowly, rotating oil until evenly deep golden brown.",
+      "5. Drain fried jamuns and transfer immediately into warm sugar syrup.",
+      "6. Let them soak for at least 1-2 hours until soft, spongy, and doubled in size.",
+      "7. Serve warm garnished with pistachio slivers."
     ]
   }
-];
+]
 
 const myRecipeSlice = createSlice({
-    name : "recipeSlice",
-    initialState: recipes,
-    reducers : {
-
-    }
+  name: "recipeSlice",
+  initialState: recipes,
+  reducers: {}
 })
 
-export default myRecipeSlice.reducer
+export default myRecipeSlice.reducer
